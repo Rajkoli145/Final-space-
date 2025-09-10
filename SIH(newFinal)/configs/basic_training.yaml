@@ -1,0 +1,209 @@
+# Basic Training Configuration for Autonomous Spacecraft Docking AI
+# This configuration file defines the training parameters for Phase 2 of the project
+
+# Training Configuration
+training:
+  total_timesteps: 1000000
+  n_envs: 4
+  learning_rate: 3e-4
+  batch_size: 64
+  n_steps: 2048
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+  # Evaluation and logging
+  eval_freq: 10000
+  save_freq: 50000
+  log_interval: 100
+
+  # Random seed for reproducibility
+  seed: 42
+
+# Deep Space Reward Function Configuration
+reward:
+  type: "basic"  # or "curriculum"
+
+  # Multi-objective weights
+  fuel_weight: 0.3
+  safety_weight: 0.4
+  time_weight: 0.2
+  comm_delay_penalty: 0.1
+
+  # Environment parameters
+  max_distance: 1000.0  # meters
+  safe_distance: 10.0   # meters
+  docking_tolerance: 0.5  # meters
+  max_fuel: 1000.0      # kg
+
+  # Terminal rewards
+  success_bonus: 1000.0
+  collision_penalty: -1000.0
+  fuel_depletion_penalty: -500.0
+
+# Curriculum Learning Configuration
+curriculum:
+  enabled: true
+  difficulty_stages: [0.1, 0.3, 0.5, 0.7, 1.0]
+  progression_threshold: 0.8
+  stability_window: 10000
+  min_episodes_per_stage: 100
+
+# Environment Configuration
+environment:
+  max_episode_steps: 1000
+  initial_distance_range: [50.0, 100.0]  # meters
+  target_docking_tolerance: 0.5  # meters
+  fuel_capacity: 1000.0  # kg
+
+  # Physics parameters
+  spacecraft_mass: 1000.0  # kg
+  target_mass: 50000.0     # kg
+  thrust_limit: 100.0      # N
+  torque_limit: 10.0       # Nm
+
+  # Sensor configuration
+  position_noise: 0.01     # meters
+  velocity_noise: 0.001    # m/s
+  orientation_noise: 0.001 # radians
+
+  # Communication delay simulation
+  min_comm_delay: 0.0      # minutes
+  max_comm_delay: 24.0     # minutes (Mars distance)
+
+# Neural Network Architecture
+network:
+  policy_net:
+    hidden_layers: [256, 256, 128]
+    activation: "relu"
+
+  value_net:
+    hidden_layers: [256, 256, 128]
+    activation: "relu"
+
+  # Network initialization
+  orthogonal_init: true
+  init_scale: 0.5
+
+# Deep Space Specific Parameters
+deep_space:
+  # Mission constraints
+  max_mission_duration: 3600.0  # seconds (1 hour)
+  fuel_efficiency_target: 0.8
+  success_rate_target: 0.95
+  safety_violation_limit: 0.05
+
+  # Autonomous operation parameters
+  autonomous_decision_threshold: 4.0  # minutes (communication delay)
+  predictive_horizon: 60.0            # seconds
+  safety_margin_multiplier: 2.0
+
+  # Robustness parameters
+  sensor_failure_probability: 0.01
+  thruster_failure_probability: 0.005
+  communication_blackout_probability: 0.1
+
+# Performance Monitoring
+monitoring:
+  log_level: "INFO"
+  console_output: true
+  structured_logging: true
+
+  # Metrics tracking
+  success_rate_window: 100
+  fuel_efficiency_window: 200
+  safety_violation_window: 500
+
+  # Visualization
+  plot_frequency: 10000
+  save_plots: true
+  real_time_dashboard: false
+
+# Early Stopping Configuration
+early_stopping:
+  enabled: true
+  min_success_rate: 0.95
+  min_fuel_efficiency: 0.8
+  max_safety_violations: 0.05
+  patience_steps: 100000
+  evaluation_window: 50
+
+# Experiment Tracking
+experiment:
+  name: "spacecraft_docking_basic"
+  description: "Basic PPO training for autonomous spacecraft docking"
+  tags: ["spacecraft", "docking", "deep_space", "ppo", "phase2"]
+
+  # Weights & Biases configuration (optional)
+  wandb:
+    enabled: false
+    project: "spacecraft-docking-ai"
+    entity: null
+    tags: ["basic_training"]
+
+  # MLflow configuration (optional)
+  mlflow:
+    enabled: false
+    experiment_name: "spacecraft_docking"
+    tracking_uri: null
+
+# Hardware Configuration
+hardware:
+  device: "auto"  # "cpu", "cuda", or "auto"
+  num_workers: 4
+  pin_memory: true
+
+  # Memory management
+  max_memory_usage: 0.8  # fraction of available RAM
+  garbage_collection_freq: 1000
+
+# Debugging and Development
+debug:
+  enabled: false
+  verbose_logging: false
+  save_intermediate_models: false
+  profile_performance: false
+
+  # Development flags
+  fast_dev_run: false  # Run with minimal steps for testing
+  deterministic: true  # Ensure reproducible results
+
+# Data Collection and Analysis
+data_collection:
+  save_episodes: false
+  save_trajectories: false
+  save_reward_components: true
+
+  # Analysis configuration
+  generate_heatmaps: false
+  analyze_failure_modes: true
+  track_convergence: true
+
+# Model Deployment
+deployment:
+  export_onnx: false
+  optimize_for_inference: false
+  quantization: false
+
+  # Validation
+  run_deployment_tests: false
+  benchmark_inference_speed: false
+
+# Safety and Validation
+safety:
+  # Constraint checking
+  enforce_physics_constraints: true
+  validate_actions: true
+
+  # Safety margins
+  collision_buffer: 2.0      # meters
+  velocity_limit: 5.0        # m/s
+  angular_velocity_limit: 0.5 # rad/s
+
+  # Emergency protocols
+  emergency_stop_enabled: true
+  safe_mode_threshold: 0.1   # fraction of fuel remaining

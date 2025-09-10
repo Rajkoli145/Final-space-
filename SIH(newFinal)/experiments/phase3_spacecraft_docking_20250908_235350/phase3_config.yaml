@@ -1,0 +1,354 @@
+adaptive_safety_margins: true
+batch_size: 256
+clip_range: 0.15
+communication_delay_penalty: 0.05
+curriculum:
+  adaptive_margins: true
+  communication_delay_progression:
+  - 0.0
+  - 5.0
+  - 10.0
+  - 15.0
+  - 20.0
+  - 24.0
+  difficulty_stages:
+  - 0.1
+  - 0.25
+  - 0.4
+  - 0.6
+  - 0.8
+  - 1.0
+  enabled: true
+  final_safety_multiplier: 1.0
+  initial_safety_multiplier: 2.0
+  min_episodes_per_stage: 200
+  progression_threshold: 0.85
+  radiation_level_progression:
+  - 0.0
+  - 0.2
+  - 0.4
+  - 0.6
+  - 0.8
+  - 1.0
+  sensor_failure_progression:
+  - 0.0
+  - 0.05
+  - 0.1
+  - 0.15
+  - 0.2
+  - 0.3
+  stability_window: 50000
+curriculum_learning: true
+deployment:
+  benchmark_inference_speed: true
+  deterministic_execution: true
+  document_failure_modes: true
+  export_onnx: true
+  fault_tolerance: true
+  generate_safety_report: true
+  optimize_for_inference: true
+  quantization: false
+  real_time_requirements: true
+  run_deployment_tests: true
+  validate_corner_cases: true
+  validate_memory_usage: true
+difficulty_stages:
+- 0.1
+- 0.25
+- 0.4
+- 0.6
+- 0.8
+- 1.0
+ent_coef: 0.005
+environment:
+  alignment_tolerance: 5.0
+  approach_cone_angle: 15.0
+  background_radiation: 0.1
+  contact_velocity_limit: 0.1
+  docking_port_size: 2.0
+  fuel_capacity: 1000.0
+  initial_distance_range:
+  - 50.0
+  - 200.0
+  max_comm_delay: 24.0
+  max_episode_steps: 2000
+  micrometeorite_probability: 0.001
+  min_comm_delay: 4.0
+  moment_of_inertia:
+  - 500.0
+  - 500.0
+  - 300.0
+  orientation_noise: 0.001
+  position_noise: 0.01
+  sensor_update_rate: 50.0
+  solar_wind_effects: true
+  spacecraft_mass: 1000.0
+  target_docking_tolerance: 0.3
+  target_mass: 50000.0
+  thrust_limit: 100.0
+  torque_limit: 10.0
+  velocity_noise: 0.001
+eval_freq: 25000
+experiment:
+  description: Phase 3 training with hierarchical networks, sensor processing, and
+    safety systems
+  mlflow:
+    enabled: false
+    experiment_name: spacecraft_docking_phase3
+    tracking_uri: null
+  name: phase3_enhanced_architecture
+  tags:
+  - phase3
+  - hierarchical
+  - sensors
+  - safety
+  - deep_space
+  wandb:
+    enabled: false
+    entity: null
+    project: spacecraft-docking-phase3
+    tags:
+    - phase3
+    - hierarchical_networks
+    - safety_systems
+features:
+  adaptive_safety_margins: true
+  progressive_complexity: true
+  use_advanced_sensors: true
+  use_hierarchical_networks: true
+  use_safety_constraints: true
+  use_uncertainty_estimation: true
+fuel_efficiency_weight: 0.35
+gae_lambda: 0.98
+gamma: 0.995
+hardware:
+  allow_memory_growth: true
+  device: auto
+  garbage_collection_freq: 1000
+  gpu_memory_growth: true
+  max_memory_usage: 0.8
+  mixed_precision: false
+  num_workers: 8
+  pin_memory: true
+hierarchical_config: !!python/object:src.networks.hierarchical_networks.HierarchicalConfig
+  attention_dim: 256
+  attention_heads: 8
+  delay_embedding_dim: 32
+  enable_uncertainty: true
+  max_comm_delay: 24.0
+  safety_hidden_dim: 64
+  safety_threshold_learning: true
+  strategic_hidden_dim: 512
+  strategic_lstm_layers: 3
+  strategic_planning_horizon: 100
+  strategic_sequence_length: 50
+  tactical_control_frequency: 10
+  tactical_hidden_dim: 256
+  tactical_lstm_layers: 2
+  tactical_sequence_length: 10
+  uncertainty_samples: 10
+hierarchical_networks:
+  attention_dim: 64
+  attention_heads: 12
+  delay_embedding_dim: 32
+  enable_uncertainty: true
+  max_comm_delay: 24.0
+  safety_hidden_dim: 128
+  safety_threshold_learning: true
+  strategic_hidden_dim: 512
+  strategic_lstm_layers: 3
+  strategic_planning_horizon: 100
+  strategic_sequence_length: 50
+  tactical_control_frequency: 10
+  tactical_hidden_dim: 256
+  tactical_lstm_layers: 2
+  tactical_sequence_length: 10
+  uncertainty_samples: 15
+learning_rate: 0.0001
+log_interval: 500
+max_grad_norm: 0.3
+max_safety_violations: 0.02
+mission_readiness:
+  comm_blackout_success_rate: 0.95
+  fuel_efficiency_margin: 0.2
+  max_docking_time: 1800.0
+  max_safety_violations: 0.02
+  min_robustness_score: 0.9
+  precision_requirement: 0.1
+  radiation_degradation_tolerance: 0.8
+  sensor_failure_tolerance: 0.85
+  target_fuel_efficiency: 0.85
+  target_success_rate: 0.98
+monitoring:
+  attention_visualization: true
+  console_output: true
+  convergence_analysis: true
+  detailed_episode_analysis: true
+  failure_mode_analysis: true
+  hierarchical_metrics: true
+  log_level: INFO
+  plot_frequency: 25000
+  real_time_dashboard: false
+  safety_system_metrics: true
+  save_plots: true
+  sensor_fusion_metrics: true
+  structured_logging: true
+  trajectory_visualization: true
+  uncertainty_tracking: true
+n_envs: 8
+n_epochs: 20
+n_steps: 4096
+progressive_complexity: true
+reward:
+  collision_penalty: -2000.0
+  communication_delay_penalty: 0.05
+  emergency_activation_penalty: 50.0
+  fuel_depletion_penalty: -1000.0
+  fuel_efficiency_weight: 0.35
+  mission_success_bonus: 2000.0
+  safety_compliance_weight: 0.3
+  safety_margin_weight: 0.45
+  safety_violation_penalty: -500.0
+  sensor_degradation_penalty: 0.05
+  strategic_planning_weight: 0.3
+  tactical_execution_weight: 0.4
+  time_efficiency_weight: 0.15
+  type: deep_space_hierarchical
+  uncertainty_penalty_weight: 0.1
+safety_config: !!python/object:src.networks.safety_constraints.SafetyConfig
+  base_collision_margin: 2.0
+  critical_fuel_level: 0.05
+  emergency_distance_threshold: 1.0
+  equipment_failure_threshold: 0.3
+  gradient_penalty_weight: 10.0
+  hard_constraint_clipping: true
+  max_approach_velocity: 2.0
+  max_thrust: 100.0
+  max_torque: 10.0
+  min_fuel_reserve: 0.15
+  min_safe_distance: 5.0
+  prediction_horizon: 100
+  radiation_safety_factor: 1.5
+  safety_probability_threshold: 0.98
+  soft_constraint_penalty: 100.0
+  velocity_dependent_margin: true
+safety_constraints:
+  base_collision_margin: 2.0
+  critical_fuel_level: 0.05
+  emergency_distance_threshold: 1.0
+  equipment_failure_threshold: 0.3
+  gradient_penalty_weight: 10.0
+  hard_constraint_clipping: true
+  max_approach_velocity: 2.0
+  max_thrust: 100.0
+  max_torque: 10.0
+  min_fuel_reserve: 0.15
+  min_safe_distance: 5.0
+  prediction_horizon: 100
+  radiation_safety_factor: 1.5
+  safety_probability_threshold: 0.98
+  soft_constraint_penalty: 100.0
+  velocity_dependent_margin: true
+safety_margin_weight: 0.45
+save_freq: 100000
+seed: 42
+sensor_config: !!python/object:src.networks.sensor_processing.SensorConfig
+  attention_heads: 12
+  camera_features: 512
+  failure_threshold: 0.3
+  fusion_hidden_dim: 384
+  fusion_layers: 4
+  imu_dim: 6
+  lidar_points: 1024
+  max_radiation_level: 1.0
+  measurement_noise: 0.1
+  min_reliable_sensors: 2
+  process_noise: 0.01
+  radar_features: 128
+  radiation_sensitivity:
+    camera: 0.8
+    imu: 0.2
+    lidar: 0.3
+    radar: 0.1
+    star_tracker: 0.6
+  star_tracker_dim: 4
+  state_dim: 12
+sensor_processing:
+  attention_heads: 12
+  camera_features: 512
+  failure_threshold: 0.3
+  fusion_hidden_dim: 384
+  fusion_layers: 4
+  imu_dim: 6
+  lidar_points: 1024
+  max_radiation_level: 1.0
+  measurement_noise: 0.1
+  min_reliable_sensors: 2
+  process_noise: 0.01
+  radar_features: 128
+  radiation_sensitivity:
+    camera: 0.8
+    imu: 0.2
+    lidar: 0.3
+    radar: 0.1
+    star_tracker: 0.6
+  star_tracker_dim: 4
+  state_dim: 12
+target_fuel_efficiency: 0.85
+target_success_rate: 0.98
+time_efficiency_weight: 0.15
+total_timesteps: 50000
+training:
+  batch_size: 256
+  clip_range: 0.15
+  ent_coef: 0.005
+  eval_freq: 25000
+  gae_lambda: 0.98
+  gamma: 0.995
+  learning_rate: 1e-4
+  log_interval: 500
+  max_grad_norm: 0.3
+  n_envs: 8
+  n_epochs: 20
+  n_steps: 4096
+  save_freq: 100000
+  seed: 42
+  total_timesteps: 5000000
+  vf_coef: 0.25
+training_enhancements:
+  adaptive_kl_penalty: true
+  dropout_rate: 0.1
+  gradient_accumulation_steps: 1
+  learning_rate_decay: 0.99
+  num_workers: 1
+  target_kl: 0.02
+  use_attention_mechanisms: true
+  use_curiosity_driven_exploration: false
+  use_distributed_training: false
+  use_gae: true
+  use_layer_normalization: true
+  use_residual_connections: true
+  use_rnd_exploration: false
+  warmup_steps: 10000
+use_advanced_sensors: true
+use_hierarchical_networks: true
+use_safety_constraints: true
+use_uncertainty_estimation: true
+validation:
+  enforce_physics_constraints: true
+  failure_injection_probability: 0.1
+  noise_injection_level: 0.2
+  stress_test_episodes: 100
+  test_angular_velocity_limit: 0.3
+  test_collision_buffer: 3.0
+  test_velocity_limit: 3.0
+  validate_actions: true
+  validate_observations: true
+  validation_scenarios:
+  - nominal_approach
+  - emergency_docking
+  - sensor_failure_recovery
+  - communication_blackout
+  - high_radiation_environment
+  - fuel_limited_mission
+vf_coef: 0.25

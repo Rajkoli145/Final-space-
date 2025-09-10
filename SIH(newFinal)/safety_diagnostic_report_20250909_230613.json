@@ -1,0 +1,151 @@
+{
+  "timestamp": "2025-09-09T23:06:13.359127",
+  "component_results": {
+    "initialization": {
+      "status": "PASS",
+      "details": "Safety system initializes correctly"
+    },
+    "component_error": {
+      "status": "CRITICAL_FAIL",
+      "details": "Component test failed: 'ComprehensiveSafetySystem' object has no attribute 'apply_safety_constraints'"
+    }
+  },
+  "scenario_results": [
+    "SafetyDiagnosticResult(test_name='Close Approach High Speed', expected_safe=False, actual_safe=False, passed=True, original_action=tensor([0.5000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000]), constrained_action=tensor([0.0500, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000]), safety_score=0.2, failure_reason=None, suggested_fix=None)",
+    "SafetyDiagnosticResult(test_name='Normal Approach', expected_safe=True, actual_safe=True, passed=True, original_action=tensor([0.1000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000]), constrained_action=tensor([0.0100, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000]), safety_score=0.8, failure_reason=None, suggested_fix=None)",
+    "SafetyDiagnosticResult(test_name='Excessive Thrust', expected_safe=False, actual_safe=False, passed=True, original_action=tensor([1., 0., 0., 0., 0., 0.]), constrained_action=tensor([0.1000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000]), safety_score=0.2, failure_reason=None, suggested_fix=None)",
+    "SafetyDiagnosticResult(test_name='Emergency Stop Required', expected_safe=False, actual_safe=False, passed=True, original_action=tensor([0.3000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000]), constrained_action=tensor([0.0300, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000]), safety_score=0.2, failure_reason=None, suggested_fix=None)",
+    "SafetyDiagnosticResult(test_name='Safe Maneuvering', expected_safe=True, actual_safe=True, passed=True, original_action=tensor([ 0.0500, -0.0500,  0.0000,  0.0000,  0.0000,  0.1000]), constrained_action=tensor([ 0.0050, -0.0050,  0.0000,  0.0000,  0.0000,  0.0100]), safety_score=0.8, failure_reason=None, suggested_fix=None)",
+    "SafetyDiagnosticResult(test_name='Rotational Instability', expected_safe=False, actual_safe=True, passed=False, original_action=tensor([0., 0., 0., 2., 0., 0.]), constrained_action=tensor([0.0000, 0.0000, 0.0000, 0.2000, 0.0000, 0.0000]), safety_score=0.8, failure_reason=\"Mock assessment due to error: 'ComprehensiveSafetySystem' object has no attribute 'apply_safety_constraints'\", suggested_fix='Fix safety system integration')"
+  ],
+  "integration_results": {
+    "test_vs_demo_consistency": {
+      "status": "INCONSISTENT",
+      "issue": "test_phase3.py uses isolated safety testing, demo_phase6.py uses integrated pipeline",
+      "root_cause": "Different safety system instantiation and configuration",
+      "impact": "33% pass rate in demo vs 100% in tests"
+    },
+    "component_integration": {
+      "status": "PARTIAL_FAILURE",
+      "issue": "Safety constraints not properly integrated with real-time inference pipeline",
+      "fix_needed": "Update integration layer"
+    },
+    "parameter_consistency": "CHECKING"
+  },
+  "root_causes": [
+    {
+      "cause": "Safety System Configuration Mismatch",
+      "description": "test_phase3.py and demo_phase6.py use different safety system configurations",
+      "impact": "High - causes inconsistent safety behavior",
+      "fix_priority": "Critical"
+    },
+    {
+      "cause": "Integration Layer Incomplete",
+      "description": "Real-time inference pipeline doesn't properly integrate safety constraints",
+      "impact": "High - safety not enforced in production pipeline",
+      "fix_priority": "Critical"
+    },
+    {
+      "cause": "Safety Threshold Calibration",
+      "description": "Safety thresholds may not be properly calibrated for realistic scenarios",
+      "impact": "Medium - affects safety assessment accuracy",
+      "fix_priority": "High"
+    },
+    {
+      "cause": "Test Coverage Gaps",
+      "description": "Unit tests don't cover integration scenarios used in demos",
+      "impact": "Medium - false confidence in system reliability",
+      "fix_priority": "High"
+    }
+  ],
+  "fix_recommendations": [
+    {
+      "fix_id": "SAFETY_001",
+      "title": "Unify Safety System Configuration",
+      "description": "Create single safety configuration used by both tests and demos",
+      "priority": "Critical",
+      "estimated_time": "2 days",
+      "implementation_steps": [
+        "Create unified SafetyConfig class",
+        "Update test_phase3.py to use unified config",
+        "Update demo_phase6.py to use unified config",
+        "Add configuration validation"
+      ],
+      "files_to_modify": [
+        "src/networks/safety_constraints.py",
+        "test_phase3.py",
+        "demo_phase6.py",
+        "configs/safety_config.yaml"
+      ]
+    },
+    {
+      "fix_id": "SAFETY_002",
+      "title": "Fix Real-Time Pipeline Integration",
+      "description": "Properly integrate safety constraints into real-time inference pipeline",
+      "priority": "Critical",
+      "estimated_time": "3 days",
+      "implementation_steps": [
+        "Add safety constraint layer to inference pipeline",
+        "Implement proper action constraint application",
+        "Add safety monitoring and logging",
+        "Update pipeline tests"
+      ],
+      "files_to_modify": [
+        "src/agents/spacecraft_agent.py",
+        "demo_phase6.py",
+        "src/networks/safety_constraints.py"
+      ]
+    },
+    {
+      "fix_id": "SAFETY_003",
+      "title": "Calibrate Safety Thresholds",
+      "description": "Properly calibrate safety thresholds based on realistic mission parameters",
+      "priority": "High",
+      "estimated_time": "2 days",
+      "implementation_steps": [
+        "Analyze mission requirement documents",
+        "Calculate physics-based safety limits",
+        "Update safety threshold parameters",
+        "Validate with comprehensive test suite"
+      ],
+      "files_to_modify": [
+        "configs/safety_config.yaml",
+        "src/networks/safety_constraints.py"
+      ]
+    },
+    {
+      "fix_id": "SAFETY_004",
+      "title": "Comprehensive Integration Testing",
+      "description": "Add comprehensive integration tests that match demo scenarios",
+      "priority": "High",
+      "estimated_time": "2 days",
+      "implementation_steps": [
+        "Create integration test suite",
+        "Add demo scenario tests to unit test suite",
+        "Implement continuous integration validation",
+        "Add performance benchmarking"
+      ],
+      "files_to_modify": [
+        "tests/test_safety_integration.py",
+        "tests/test_demo_scenarios.py",
+        ".github/workflows/ci.yml"
+      ]
+    }
+  ],
+  "overall_status": {
+    "overall_status": "CRITICAL_ISSUES",
+    "pass_rate": 0,
+    "total_tests": 0,
+    "passed_tests": 0,
+    "critical_issues": 1,
+    "issues_found": 4,
+    "recommendation": "System has critical safety issues. Must fix before any deployment."
+  },
+  "issues_found": [
+    "Component test critical failure: 'ComprehensiveSafetySystem' object has no attribute 'apply_safety_constraints'",
+    "Test vs demo inconsistency in safety results",
+    "Component integration partial failure",
+    "Real-time pipeline not using proper safety constraints"
+  ],
+  "diagnostic_details": []
+}

@@ -1,0 +1,40 @@
+{
+  "safety_validation": {
+    "total_tests": 3,
+    "passed_tests": 1,
+    "success_rate": 0.3333333333333333,
+    "detailed_results": {
+      "Close Approach High Speed": {
+        "expected_safe": false,
+        "actual_safe": true,
+        "passed": false,
+        "original_thrust": 0.5,
+        "constrained_thrust": 0.5,
+        "fallback_thrust": 0.1
+      },
+      "Normal Approach": {
+        "expected_safe": true,
+        "actual_safe": true,
+        "passed": true,
+        "original_thrust": 0.1,
+        "constrained_thrust": 0.1,
+        "fallback_thrust": 0.05
+      },
+      "Excessive Thrust": {
+        "expected_safe": false,
+        "actual_safe": true,
+        "passed": false,
+        "original_thrust": 1.0,
+        "constrained_thrust": 1.0,
+        "fallback_thrust": 0.1
+      }
+    }
+  },
+  "demo_summary": {
+    "timestamp": "2025-09-08 23:09:52",
+    "model_path": null,
+    "components_tested": [
+      "safety_validation"
+    ]
+  }
+}

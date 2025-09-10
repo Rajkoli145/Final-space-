@@ -1,0 +1,261 @@
+# Autonomous Spacecraft Docking AI - Main Configuration File
+# This file contains all key settings for the AI agent, training, and deployment
+
+# Project Information
+project:
+  name: "Autonomous Spacecraft Docking AI"
+  version: "1.0.0"
+  description: "Deep space autonomous docking AI agent"
+  author: "SIH Team"
+
+# Environment Configuration
+environment:
+  # Universal simulator interface settings
+  simulator:
+    type: "basilisk"  # Options: basilisk, orbiter, custom
+    physics_timestep: 0.01  # seconds
+    control_frequency: 20   # Hz (20 commands per second)
+
+  # State space configuration (what AI observes)
+  observation:
+    # Position relative to target (meters)
+    position_range: [-1000.0, 1000.0]
+    # Velocity relative to target (m/s)
+    velocity_range: [-10.0, 10.0]
+    # Orientation relative to target (radians)
+    orientation_range: [-3.14159, 3.14159]
+    # Angular velocity (rad/s)
+    angular_velocity_range: [-1.0, 1.0]
+    # Distance to target (meters)
+    distance_range: [0.1, 1000.0]
+    # Fuel level (0-1)
+    fuel_range: [0.0, 1.0]
+    # Communication delay to Earth (seconds)
+    comm_delay_range: [0.0, 1440.0]  # 0 to 24 minutes
+
+  # Action space configuration (what AI controls)
+  action:
+    # Thrust commands (normalized -1 to +1)
+    thrust_range: [-1.0, 1.0]
+    # Torque commands (normalized -1 to +1)
+    torque_range: [-1.0, 1.0]
+    # Action scaling to real units
+    max_thrust: 1000.0  # Newtons
+    max_torque: 100.0   # Newton-meters
+
+# AI Agent Configuration
+agent:
+  # Core algorithm
+  algorithm: "PPO"  # Proximal Policy Optimization
+
+  # Neural network architecture
+  network:
+    # Input layer
+    input_dim: 15  # Based on observation space
+
+    # Hidden layers (actor-critic network)
+    hidden_layers: [512, 512, 256]
+    activation: "tanh"
+
+    # Output layer
+    output_dim: 6  # 3 thrust + 3 torque commands
+
+    # Advanced features
+    use_lstm: true
+    lstm_hidden_size: 256
+    use_attention: false
+    dropout_rate: 0.1
+
+  # PPO specific settings
+  ppo:
+    learning_rate: 3.0e-4
+    n_steps: 2048
+    batch_size: 64
+    n_epochs: 10
+    gamma: 0.99  # Discount factor
+    gae_lambda: 0.95
+    clip_range: 0.2
+    ent_coef: 0.01
+    vf_coef: 0.5
+    max_grad_norm: 0.5
+
+# Training Configuration
+training:
+  # Basic settings
+  total_timesteps: 1_000_000
+  save_freq: 10_000
+  eval_freq: 5_000
+
+  # Curriculum learning
+  curriculum:
+    enabled: true
+    stages:
+      - name: "basic_approach"
+        timesteps: 200_000
+        max_distance: 100.0
+        max_velocity: 2.0
+        fuel_constraint: false
+
+      - name: "precision_docking"
+        timesteps: 400_000
+        max_distance: 50.0
+        max_velocity: 1.0
+        fuel_constraint: true
+
+      - name: "deep_space_scenarios"
+        timesteps: 400_000
+        max_distance: 500.0
+        max_velocity: 5.0
+        fuel_constraint: true
+        comm_delay: true
+        equipment_failures: true
+
+  # Advanced training techniques
+  techniques:
+    domain_randomization: true
+    experience_replay: true
+    prioritized_replay: false
+    distributed_training: false
+
+# Reward Function Configuration
+reward:
+  # Multi-objective weights
+  success_bonus: 1000.0
+  crash_penalty: -1000.0
+
+  # Distance-based rewards
+  distance_reward_weight: 10.0
+  velocity_reward_weight: 5.0
+  orientation_reward_weight: 5.0
+
+  # Efficiency rewards
+  fuel_efficiency_weight: 50.0
+  time_efficiency_weight: 10.0
+
+  # Safety constraints
+  collision_avoidance_weight: 100.0
+  safe_velocity_limit: 0.5  # m/s
+  safe_distance_limit: 1.0  # meters
+
+# Safety Configuration
+safety:
+  # Hard constraints (never violated)
+  max_approach_velocity: 2.0  # m/s
+  min_safe_distance: 0.5      # meters
+  max_fuel_consumption_rate: 0.1  # per second
+
+  # Emergency protocols
+  emergency_stop_distance: 2.0   # meters
+  emergency_backup_thrust: 0.1   # fraction of max
+
+  # Failure simulation
+  thruster_failure_rate: 0.01    # probability per timestep
+  sensor_noise_level: 0.05       # standard deviation
+  communication_dropout_rate: 0.001
+
+# Simulation Interface Configuration
+simulation:
+  # Basilisk specific settings
+  basilisk:
+    scenario_file: "docking_scenario.py"
+    spacecraft_model: "basic_6dof"
+
+  # Orbiter specific settings
+  orbiter:
+    scenario_file: "docking_scenario.scn"
+    spacecraft_config: "basic_spacecraft.cfg"
+
+  # Custom simulator settings
+  custom:
+    physics_engine: "bullet"
+    integration_method: "runge_kutta"
+
+# Logging and Monitoring
+logging:
+  level: "INFO"
+  console_output: true
+  file_output: true
+  log_directory: "experiments/logs"
+
+  # Experiment tracking
+  wandb:
+    enabled: true
+    project: "spacecraft-docking-ai"
+    entity: "sih-team"
+
+  tensorboard:
+    enabled: true
+    log_dir: "experiments/tensorboard"
+
+# Model Configuration
+model:
+  # Save settings
+  save_directory: "models"
+  checkpoint_frequency: 1000
+  keep_best_models: 5
+
+  # Export settings
+  export_formats: ["pytorch", "onnx"]
+  optimize_for_inference: true
+
+  # Deployment settings
+  deployment:
+    device: "auto"  # auto, cpu, cuda
+    batch_inference: false
+    real_time_requirements: true
+
+# Evaluation Configuration
+evaluation:
+  # Test scenarios
+  scenarios:
+    - name: "nominal_docking"
+      description: "Standard docking conditions"
+      num_episodes: 100
+
+    - name: "challenging_conditions"
+      description: "High velocity, fuel constraints"
+      num_episodes: 50
+
+    - name: "equipment_failures"
+      description: "Thruster failures, sensor noise"
+      num_episodes: 50
+
+    - name: "deep_space_delays"
+      description: "Communication delays up to 24 minutes"
+      num_episodes: 30
+
+  # Performance metrics
+  metrics:
+    - "success_rate"
+    - "fuel_efficiency"
+    - "docking_time"
+    - "trajectory_smoothness"
+    - "safety_violations"
+
+# Hardware Configuration
+hardware:
+  # Training hardware
+  training:
+    preferred_device: "cuda"
+    fallback_device: "cpu"
+    mixed_precision: true
+
+  # Deployment hardware
+  deployment:
+    target_device: "cpu"  # Spacecraft computers are usually CPU-based
+    memory_limit: "1GB"
+    inference_timeout: 50  # milliseconds
+
+# Development Settings
+development:
+  # Debug mode
+  debug: false
+  verbose_logging: false
+
+  # Testing
+  run_tests_before_training: true
+  profile_performance: false
+
+  # Reproducibility
+  random_seed: 42
+  deterministic_training: true

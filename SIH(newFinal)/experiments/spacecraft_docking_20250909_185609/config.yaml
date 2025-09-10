@@ -1,0 +1,185 @@
+batch_size: 64
+clip_range: 0.2
+communication_delay_penalty: 0.1
+curriculum:
+  difficulty_stages:
+  - 0.1
+  - 0.3
+  - 0.5
+  - 0.7
+  - 1.0
+  enabled: true
+  min_episodes_per_stage: 100
+  progression_threshold: 0.8
+  stability_window: 10000
+curriculum_learning: true
+data_collection:
+  analyze_failure_modes: true
+  generate_heatmaps: false
+  save_episodes: false
+  save_reward_components: true
+  save_trajectories: false
+  track_convergence: true
+debug:
+  deterministic: true
+  enabled: false
+  fast_dev_run: false
+  profile_performance: false
+  save_intermediate_models: false
+  verbose_logging: false
+deep_space:
+  autonomous_decision_threshold: 4.0
+  communication_blackout_probability: 0.1
+  fuel_efficiency_target: 0.8
+  max_mission_duration: 3600.0
+  predictive_horizon: 60.0
+  safety_margin_multiplier: 2.0
+  safety_violation_limit: 0.05
+  sensor_failure_probability: 0.01
+  success_rate_target: 0.95
+  thruster_failure_probability: 0.005
+deployment:
+  benchmark_inference_speed: false
+  export_onnx: false
+  optimize_for_inference: false
+  quantization: false
+  run_deployment_tests: false
+difficulty_progression:
+- 0.1
+- 0.3
+- 0.5
+- 0.7
+- 1.0
+early_stopping:
+  enabled: true
+  evaluation_window: 50
+  max_safety_violations: 0.05
+  min_fuel_efficiency: 0.8
+  min_success_rate: 0.95
+  patience_steps: 100000
+ent_coef: 0.01
+environment:
+  fuel_capacity: 1000.0
+  initial_distance_range:
+  - 50.0
+  - 100.0
+  max_comm_delay: 24.0
+  max_episode_steps: 1000
+  min_comm_delay: 0.0
+  orientation_noise: 0.001
+  position_noise: 0.01
+  spacecraft_mass: 1000.0
+  target_docking_tolerance: 0.5
+  target_mass: 50000.0
+  thrust_limit: 100.0
+  torque_limit: 10.0
+  velocity_noise: 0.001
+eval_freq: 10000
+experiment:
+  description: Basic PPO training for autonomous spacecraft docking
+  mlflow:
+    enabled: false
+    experiment_name: spacecraft_docking
+    tracking_uri: null
+  name: spacecraft_docking_basic
+  tags:
+  - spacecraft
+  - docking
+  - deep_space
+  - ppo
+  - phase2
+  wandb:
+    enabled: false
+    entity: null
+    project: spacecraft-docking-ai
+    tags:
+    - basic_training
+fuel_capacity: 1000.0
+fuel_efficiency_weight: 0.3
+gae_lambda: 0.95
+gamma: 0.99
+hardware:
+  device: auto
+  garbage_collection_freq: 1000
+  max_memory_usage: 0.8
+  num_workers: 4
+  pin_memory: true
+initial_distance_range: !!python/tuple
+- 50.0
+- 100.0
+learning_rate: 0.0003
+log_interval: 100
+max_episode_steps: 1000
+max_grad_norm: 0.5
+monitoring:
+  console_output: true
+  fuel_efficiency_window: 200
+  log_level: INFO
+  plot_frequency: 10000
+  real_time_dashboard: false
+  safety_violation_window: 500
+  save_plots: true
+  structured_logging: true
+  success_rate_window: 100
+n_envs: 1
+n_epochs: 10
+n_steps: 2048
+network:
+  init_scale: 0.5
+  orthogonal_init: true
+  policy_net:
+    activation: relu
+    hidden_layers:
+    - 256
+    - 256
+    - 128
+  value_net:
+    activation: relu
+    hidden_layers:
+    - 256
+    - 256
+    - 128
+reward:
+  collision_penalty: -1000.0
+  comm_delay_penalty: 0.1
+  docking_tolerance: 0.5
+  fuel_depletion_penalty: -500.0
+  fuel_weight: 0.3
+  max_distance: 1000.0
+  max_fuel: 1000.0
+  safe_distance: 10.0
+  safety_weight: 0.4
+  success_bonus: 1000.0
+  time_weight: 0.2
+  type: basic
+safety:
+  angular_velocity_limit: 0.5
+  collision_buffer: 2.0
+  emergency_stop_enabled: true
+  enforce_physics_constraints: true
+  safe_mode_threshold: 0.1
+  validate_actions: true
+  velocity_limit: 5.0
+safety_margin_weight: 0.4
+save_freq: 50000
+target_docking_tolerance: 0.5
+time_efficiency_weight: 0.2
+total_timesteps: 1000
+training:
+  batch_size: 64
+  clip_range: 0.2
+  ent_coef: 0.01
+  eval_freq: 10000
+  gae_lambda: 0.95
+  gamma: 0.99
+  learning_rate: 3e-4
+  log_interval: 100
+  max_grad_norm: 0.5
+  n_envs: 4
+  n_epochs: 10
+  n_steps: 2048
+  save_freq: 50000
+  seed: 42
+  total_timesteps: 1000000
+  vf_coef: 0.5
+vf_coef: 0.5

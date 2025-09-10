@@ -1,0 +1,37 @@
+{
+  "platform_integration": {
+    "platform": "mock",
+    "capabilities": {
+      "name": "Mock Simulator",
+      "real_time": true,
+      "graphics": false,
+      "physics": true,
+      "telemetry": true,
+      "max_acceleration": 100.0,
+      "coordinate_systems": [
+        "ECI",
+        "LVLH"
+      ],
+      "scenarios": [
+        "basic",
+        "intermediate",
+        "advanced",
+        "deep_space"
+      ]
+    },
+    "performance": {
+      "total_time": 0.010044097900390625,
+      "steps_per_second": 19912.191416635018,
+      "avg_step_time": 0.050220489501953125,
+      "platform": "mock"
+    },
+    "scenarios_tested": 3
+  },
+  "demo_summary": {
+    "timestamp": "2025-09-08 23:07:37",
+    "model_path": null,
+    "components_tested": [
+      "platform_integration"
+    ]
+  }
+}

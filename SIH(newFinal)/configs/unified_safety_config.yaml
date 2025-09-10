@@ -1,0 +1,24 @@
+safety_system:
+  description: Unified safety configuration for autonomous spacecraft
+  emergency_protocols:
+    emergency_rotation_limit: 0.1
+    emergency_thrust_limit: 0.1
+    enable_emergency_stop: true
+    recovery_time_steps: 10
+  integration_settings:
+    enforce_constraints_in_realtime: true
+    fallback_to_safe_action: true
+    log_safety_violations: true
+    safety_monitoring_frequency: every_step
+  physical_constraints:
+    emergency_distance_threshold: 3.0
+    max_angular_velocity: 0.5
+    max_linear_velocity: 2.0
+    max_thrust: 1.0
+    min_distance_threshold: 5.0
+  safety_thresholds:
+    collision_risk_threshold: 0.7
+    safety_score_threshold: 0.5
+    sensor_health_threshold: 0.6
+    uncertainty_threshold: 0.8
+  version: '1.0'
